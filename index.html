@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buổi 2 · Từ yêu cầu tuyển dụng đến chân dung ứng viên và kế hoạch nguồn</title><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet"><style>
+html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:'Be Vietnam Pro',Arial,sans-serif}
+:root{--ink:#1C1B1A;--paper:#FBF9F7;--paper2:#F2EEEA;--red:#B51F2B;--red-pale:#F6E6E7;--body:#4A4744;--muted:#6B6662;--line:#E2DBD4}
+section{padding:128px;background:var(--paper);font-family:'Be Vietnam Pro',Arial,sans-serif;color:var(--ink);display:flex;flex-direction:column}
+section.has-source{padding:128px 128px 160px}
+section.alt{background:var(--paper2)}
+section.dark{background:var(--ink)}
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:.12em;color:var(--red);margin:0 0 20px}
+.dark .eyebrow{color:#F0A9AF}
+h1{font-size:88px;line-height:1.08;font-weight:700;margin:0;color:var(--ink)}
+h2{font-size:60px;line-height:1.12;font-weight:700;margin:0 0 44px;color:var(--ink)}
+h3{font-size:32px;line-height:1.25;font-weight:700;margin:0 0 12px;color:var(--ink)}
+.dark h1,.dark h2,.dark h3{color:var(--paper)}
+p{font-size:30px;line-height:1.42;margin:0;color:var(--body)}
+.dark .lead{color:#D9D3CE}
+.lead{font-size:36px;line-height:1.4;color:var(--body)}
+.sm{font-size:24px;line-height:1.4;color:var(--body)}
+.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.3;color:var(--muted);margin:0}
+.dark .source{color:#A9A29C}
+ul{margin:0;padding-left:34px}
+li{font-size:28px;line-height:1.4;color:var(--body);margin:0 0 10px}
+.row{display:flex;gap:28px}
+.col{display:flex;flex-direction:column;gap:20px}
+.card{flex:1;background:#FFFDFB;border:2px solid var(--line);border-radius:20px;padding:32px 34px}
+.card.hot{background:var(--red-pale);border-color:var(--red-pale)}
+.card.ink{background:var(--ink);border-color:var(--ink)}
+.card.ink .t-light{color:var(--paper)}
+.t-light{color:#E8E2DC}
+.num{font-size:120px;line-height:1;font-weight:700;color:var(--red);margin:0 0 16px}
+.tag{font-size:24px;font-weight:700;color:var(--red);letter-spacing:.06em;margin:0 0 8px}
+.flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.step{background:var(--red-pale);border-radius:14px;padding:18px 22px;font-size:26px;font-weight:600;color:var(--ink);margin:0}
+.step.dk{background:var(--ink);color:var(--paper)}
+.arrow{font-size:34px;font-weight:700;color:var(--red);margin:0}
+table{border-collapse:collapse;width:100%}
+th{font-size:24px;letter-spacing:.05em;text-align:left;color:var(--red);padding:14px 20px;border-bottom:3px solid var(--ink);vertical-align:bottom}
+td{font-size:26px;line-height:1.38;text-align:left;color:var(--body);padding:16px 20px;border-bottom:2px solid var(--line);vertical-align:top}
+td.k{font-weight:700;color:var(--ink)}
+.quote{font-size:40px;line-height:1.35;font-weight:600;color:var(--ink);margin:0}
+.box{border-left:6px solid var(--red);background:#FFFDFB;padding:22px 28px;border-radius:0 14px 14px 0}
+.fill{flex:1}
+.fragment{opacity:0}
+.fragment.visible{opacity:1;transition:opacity .4s}
+table.tight td{font-size:24px;line-height:1.35;padding:10px 16px}
+table.tight th{padding:10px 16px}
+h2.snug{margin-bottom:28px}
+.map{display:flex;gap:8px;margin:0 0 30px}
+.map span{font-size:21px;line-height:1;padding:9px 16px;border-radius:99px;background:#ECE6E0;color:#6B6662;font-weight:600}
+.map span.on{background:#B51F2B;color:#FBF9F7}
+.dark .map span{background:#2E2A27;color:#A9A29C}.dark .map span.on{background:#B51F2B;color:#FBF9F7}
+.alt .map span:not(.on){background:#E2DBD4}
+.cv{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:1fr 1fr auto;gap:8px;height:520px}
+.cell{border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.cell b{font-size:25px;line-height:1.2;color:#1C1B1A}
+.cell i{font-style:normal;font-size:19px;color:#6B6662}
+.cell span{font-size:21px;line-height:1.3;color:#4A4744;margin-top:6px}
+.d{background:#F6E6E7}.f{background:#E9E4DF}.v{background:#1C1B1A}.v b{color:#FBF9F7}.v i{color:#A9A29C}.v span{color:#D9D3CE}
+.lg{display:flex;gap:14px;margin:0 0 18px}
+.lg p{font-size:23px;padding:10px 16px;border-radius:12px;margin:0}
+.vc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 120px;gap:8px}
+.vs{grid-column:1/6;border-radius:10px;padding:12px 18px;font-size:24px;background:#E9E4DF;color:#1C1B1A}
+.vs.hr{background:#B51F2B;color:#FBF9F7;font-weight:700}
+.vp{border-radius:10px;padding:16px;font-size:23px;line-height:1.3;background:#F6E6E7;color:#1C1B1A;font-weight:600;min-height:120px}
+.margin{grid-column:6;grid-row:1/7;background:#1C1B1A;color:#FBF9F7;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700;writing-mode:vertical-rl}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.stg{background:#FFFDFB;border:2px solid #E2DBD4;border-radius:16px;padding:22px 18px;min-height:180px}
+.stg .n{font-size:22px;font-weight:700;color:#B51F2B;margin:0}
+.stg b{display:block;font-size:30px;line-height:1.2;margin-top:6px}
+.stg i{display:block;font-style:normal;font-size:20px;color:#6B6662;margin-top:4px}
+.stg.on{background:#B51F2B;border-color:#B51F2B}.stg.on .n,.stg.on b,.stg.on i{color:#FBF9F7}
+.form{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:20px}
+.fb{border:2px solid #1C1B1A;border-radius:14px;overflow:hidden;background:#FFFDFB}
+.fb h3{background:#1C1B1A;color:#FBF9F7;margin:0;padding:14px 20px;font-size:26px}
+.fb.hot h3{background:#B51F2B}
+.fl{font-size:21px;line-height:1.3;color:#4A4744;padding:11px 20px;border-top:1.5px dashed #D6CEC7;margin:0}
+.fl:first-of-type{border-top:0}
+.blank td{height:54px}
+.seg{display:flex;gap:6px;margin-top:8px}
+.seg div{border-radius:12px;padding:18px 16px;background:#ECE6E0;min-width:112px}
+.seg div b{display:block;font-size:24px;line-height:1.2;color:#1C1B1A}
+.seg div i{font-style:normal;font-size:22px;color:#6B6662}
+.seg div.on{background:#B51F2B}.seg div.on b,.seg div.on i{color:#FBF9F7}
+.desc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px;margin-top:36px}
+.desc p{font-size:26px;line-height:1.35;margin:0}.desc b{color:#B51F2B}
+section.dense{padding:84px 110px 128px}
+section.dense .source{left:110px;bottom:46px;width:1700px;font-size:21px}
+section.dense h2{font-size:52px;margin-bottom:22px}
+section.dense .map{margin-bottom:22px}
+.cvx{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:1fr 1fr auto;gap:8px;height:600px}
+.cvx .cell{padding:12px 14px;gap:2px;position:relative}
+.cvx .cell b{font-size:22px}
+.cvx .cell span{font-size:19.5px;line-height:1.3;margin-top:4px}
+.cvx .cell em{font-style:normal;font-size:16.5px;line-height:1.25;color:#6B6662;margin-top:auto;padding-top:6px}
+.cvx .v em{color:#A9A29C}
+.mk{position:absolute;top:10px;right:12px;width:30px;height:30px;border-radius:99px;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mk.ok{background:#1C1B1A;color:#FBF9F7}.v .mk.ok{background:#FBF9F7;color:#1C1B1A}
+.mk.no{background:#FBF9F7;color:#B51F2B;border:2px solid #B51F2B}
+.cell.miss span{color:#B51F2B;font-weight:600}
+.v.miss span{color:#F0A9AF}
+.vcx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 96px;gap:7px}
+.vcx .vs{font-size:20.5px;padding:9px 16px;display:flex;gap:14px;align-items:baseline}
+.vcx .vs b{min-width:290px;font-size:20.5px}
+.vcx .vs small{font-size:16.5px;color:#6B6662;margin-left:auto;white-space:nowrap}
+.vcx .vs.hr small{color:#F6E6E7}
+.vcx .vp{font-size:19px;font-weight:400;min-height:0;display:flex;flex-direction:column;gap:6px}
+.vcx .vp b{font-size:21px}
+.vcx .vp small{font-size:16.5px;color:#6B6662;margin-top:auto}
+.vcx .vp.hl{background:#B51F2B;color:#FBF9F7}.vcx .vp.hl small{color:#F6E6E7}
+.vcx .miss{color:#B51F2B;font-weight:600}.vcx .vp.hl .miss{color:#FBF9F7}
+.vcx .margin{grid-row:1/6;font-size:21px}
+.pill{display:inline-block;font-size:20px;font-weight:700;padding:6px 14px;border-radius:99px;background:#1C1B1A;color:#FBF9F7;margin-right:8px}
+.pill.r{background:#B51F2B}.pill.l{background:#ECE6E0;color:#1C1B1A}
+.fillin{color:#B51F2B;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.four{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px}
+.four .card{padding:26px 30px}
+.calc{font-size:30px;line-height:1.5;font-weight:600;color:#1C1B1A}
+.calc .op{color:#B51F2B}
+
+section{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;flex:none}
+section aside{display:none}
+.fragment{opacity:1}
+
+#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#wrap{width:1920px;height:1080px;transform-origin:center center}
+#wrap section{display:none}#wrap section.cur{display:flex}
+#notes{position:fixed;left:0;right:0;bottom:0;height:34vh;box-sizing:border-box;overflow:auto;background:#FBF9F7;color:#1C1B1A;padding:14px 20px 18px;font-size:17px;line-height:1.55;border-top:4px solid #B51F2B;display:none}
+body.shownotes #notes{display:block}body.shownotes #stage{bottom:34vh}
+#hud{position:fixed;top:10px;right:14px;color:#aaa;font-size:13px}
+#hud button{background:#2a2a2a;color:#eee;border:0;border-radius:6px;padding:6px 10px;margin-left:6px;cursor:pointer;font:inherit}
+@media print{html,body{overflow:visible;background:#fff;height:auto}#hud,#notes{display:none!important}#stage{position:static;display:block}#wrap{transform:none!important}#wrap section{display:flex!important;page-break-after:always}@page{size:1920px 1080px;margin:0}}
+</style></head><body>
+<div id="stage"><div id="wrap"><section id="bia" class="dark">
+
+<p class="eyebrow">LỘ TRÌNH ĐÀO TẠO RIÊNG · BUỔI 2/6 · MODULE 1 (PHẦN 2)</p>
+<div class="fill"></div>
+<h1>Từ yêu cầu tuyển dụng đến chân dung ứng viên và kế hoạch nguồn</h1>
+<p class="lead" style="margin-top:36px;width:1500px">Câu hỏi trọng tâm: tìm hiểu doanh nghiệp từ đâu, cần người như thế nào, và tìm người đó ở đâu?</p>
+<div class="fill"></div>
+<p class="sm" style="color:#A9A29C">120 phút · Trực tuyến · Ví dụ lấy từ bài tập buổi 1 của Hiền</p>
+<aside>Chào em. Buổi 2 có ba phần: chữa bài tập buổi 1, nhắc lại nhanh kiến thức cũ, rồi học bài mới. Bài mới tiếp đúng chỗ buổi 1 dừng: từ phiếu intake đi tiếp thành chân dung ứng viên, nghiên cứu thị trường và kế hoạch nguồn. Ví dụ hôm nay lấy từ chính bài em đã nộp, vị trí Kế toán đối soát. Tối nay em có trọn 2 tiếng không?</aside>
+</section><section id="ban-do" class="">
+<div class="map"><span class="on">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Bản đồ buổi 2</h2>
+<div class="seg">
+<div style="flex:4"><b>Mở đầu</b><i>3′</i></div>
+<div style="flex:20"><b>Sửa bài</b><i>20′</i></div>
+<div style="flex:8"><b>Ôn lại</b><i>7′</i></div>
+<div class="on" style="flex:35"><b>Chân dung</b><i>35′</i></div>
+<div style="flex:15"><b>Thị trường</b><i>15′</i></div>
+<div style="flex:30"><b>Kế hoạch nguồn</b><i>30′</i></div>
+<div style="flex:10"><b>AI, Chốt</b><i>10′</i></div>
+</div>
+<div class="desc">
+<p><b>Sửa bài:</b> chấm recap và phiếu intake; ba lỗi cần sửa</p>
+<p><b>Chân dung:</b> chân dung ứng viên bốn ô (khung trục của buổi)</p>
+<p><b>Ôn lại:</b> bốn khung buổi 1; đọc doanh nghiệp bằng dữ kiện</p>
+<p><b>Thị trường:</b> năm câu hỏi nghiên cứu thị trường</p>
+<p><b>Kế hoạch nguồn:</b> tính số hồ sơ cần, chọn kênh và từ khoá</p>
+<p><b>AI, Chốt:</b> hai prompt, bài tập về nhà</p>
+</div>
+<div class="flow" style="margin-top:40px">
+<p class="step">Phiếu intake</p><p class="arrow">›</p>
+<p class="step" style="background:#B51F2B;color:#FBF9F7">Chân dung ứng viên</p><p class="arrow">›</p>
+<p class="step">Nghiên cứu thị trường</p><p class="arrow">›</p>
+<p class="step dk">Kế hoạch nguồn</p>
+</div>
+<aside>Đây là đường đi hôm nay: chữa bài trước, ôn nhanh, rồi dành phần lớn thời gian cho bài mới. Khung trục là chân dung ứng viên bốn ô. Phần đọc doanh nghiệp bằng Business Model Canvas chị chỉ nhắc một slide, em tự thực hành ở nhà bằng tài liệu riêng. Em đoán phần nào sẽ mới nhất với em?</aside>
+</section><section id="cham-bai" class="dense">
+<div class="map"><span class="">Mở đầu</span><span class="on">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Chấm bài tập buổi 1</h2>
+<table class="tight" style="font-size:30px">
+<tr><th style="width:15%"></th><th style="width:42%">RECAP ONE PAGE</th><th>BÀI TẬP · PHIẾU INTAKE VỚI AI</th></tr>
+<tr><td class="k" style="color:#1C1B1A">Điểm tốt</td><td>Ngắn gọn, dễ tra. Đúng sáu giai đoạn; chuỗi giá trị 5 chính, 4 hỗ trợ, và tự rút ra: vị trí ở khâu chính thì tuyển gấp hơn. Có checklist trước, trong, sau buổi intake; nguyên tắc Why + How; gửi quản lý xác nhận bằng văn bản</td><td>Hỏi tiếp “cụ thể là gì?” đều đặn, ra 4 chỉ số có số liệu. Bắt được chỗ đòi chứng chỉ không khớp cấp bậc. Chốt rõ quy trình 3 vòng, thời gian phản hồi, khung lương, ngày nhận việc; hỏi trước phương án gộp vòng</td></tr>
+<tr><td class="k">Cần cải thiện</td><td>Canvas chỉ 4 ý, chưa có ba góc nhìn. Ghi Scorecard “tạo sau khi có chân dung”: khác thứ tự của buổi 2 (intake theo Scorecard → chân dung), cần thống nhất. Câu hỏi trong họp thiếu câu kết quả 30, 60, 90 ngày. Thiếu 3 nguyên tắc AI, lưu ý phân biệt đối xử, ví dụ, và phần tự rút ra</td><td>Ghi lại tiêu chí “nữ, dưới 30 tuổi”. Phần C chưa phải bản tóm tắt gửi quản lý. Phần A suy đoán, không nguồn. Câu senior còn lời của vị trí cũ (Senior Java)</td></tr>
+</table>
+<p class="source">Recap: “Tóm tắt: Module 1 - Buổi 1” (Google Doc Hiền nộp, 2 trang). Bài tập buổi 1 của Hiền: Kế toán đối soát, doanh nghiệp fintech giả định; bản nộp 22:39 ngày 18/12/2026. Lời quản lý do AI đóng vai (giả lập).</p>
+<aside>Slide này để em thấy bức tranh chung trước khi đi vào từng lỗi. Recap của em gọn và đúng khung. Chị thích nhất câu em tự rút ra: vị trí ở khâu chính thì tuyển chậm sẽ gây gián đoạn, nên mức độ gấp cao hơn. Hai chỗ cần chỉnh: một, em ghi Scorecard tạo sau khi có chân dung; trong bài hôm nay thứ tự là hỏi quản lý theo Scorecard trong buổi intake trước, rồi mới ra chân dung, chị nói rõ thứ tự này để em sửa lại; hai, danh sách câu hỏi trong họp thiếu câu kết quả sau 30, 60, 90 ngày, dù em đã hỏi câu đó rất tốt trong phiếu. Recap còn thiếu ví dụ và phần tự rút ra. Recap buổi 2 em thêm hai dòng cuối: “Em sẽ áp dụng…” và “Em còn chưa rõ…”. Phiếu intake thì điểm mạnh là kỹ năng hỏi tiếp; điểm yếu nằm ở việc ghi và chốt lại. Ba slide sau chị đi vào từng lỗi. Em tự chấm mình ở cột nào tốt hơn?</aside>
+</section><section id="loi-pho-bien" class="dense">
+<div class="map"><span class="">Mở đầu</span><span class="on">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Ba lỗi trong phiếu intake bài tập buổi 1</h2>
+<table class="tight">
+<tr><th style="width:4%">#</th><th style="width:33%">ĐOẠN TRONG BÀI</th><th style="width:28%">VÌ SAO CHƯA ĐÚNG</th><th>CÁCH SỬA</th></tr>
+<tr><td class="k">1</td><td>Câu 4, cột “Ghi nhận”: “nữ, dưới 30 tuổi”. Ô kiểm “Không có tiêu chí về giới tính, độ tuổi…” chưa tick</td><td>Quản lý nêu 3 lần, phiếu ghi lại, không hỏi lại. Đây là tiêu chí phân biệt đối xử</td><td>Không ghi. Hỏi nhu cầu thật phía sau: ở lại 2–3 tối cuối tháng → ghi thành điều kiện làm việc, hỏi ở sơ vấn</td></tr>
+<tr><td class="k">2</td><td>Phần C, “Tóm tắt gửi quản lý”: chép nguyên câu “được chọn ngay” (nhanh nhẹn, chịu khó). “Điểm còn chưa rõ”: trống</td><td>Bản tóm tắt là để quản lý xác nhận, nên phải gom cả Scorecard. Ô xác nhận đã tick dù chưa có bản tóm tắt</td><td>Tóm tắt: Mission 1 câu · 4 chỉ số · tiêu chí bắt buộc · quy trình, lương, ngày nhận việc. Điểm chưa rõ: phạm vi sản phẩm; kinh nghiệm ngành bắt buộc hay ưu tiên</td></tr>
+<tr><td class="k">3</td><td>Phần A: “Nguồn lực chính: IT”, “Chi phí lớn nhất là lương đội tech”</td><td>Suy đoán, không có nguồn</td><td>Mỗi ô một dữ kiện kèm nguồn; không có thì ghi “chưa có dữ liệu” và đổi thành câu hỏi cho quản lý</td></tr>
+</table>
+<div class="box" style="margin-top:18px"><p class="sm"><b>Làm tốt:</b> hỏi tiếp “cụ thể là gì?” đều đặn, ra 4 chỉ số: đối soát T+1 đạt ≥ 95% số ngày; khoản lệch tồn từ khoảng 150 xuống dưới 30; khiếu nại từ khoảng 40 xuống dưới 15 ticket/tháng; chốt sổ trễ tối đa 2 ngày. Bắt được chỗ mâu thuẫn về chứng chỉ; hỏi trước phương án gộp vòng phỏng vấn.</p></div>
+<p class="source">Bài tập buổi 1 của Hiền: Kế toán đối soát, doanh nghiệp fintech giả định; bản nộp 22:39 ngày 18/12/2026. Lời quản lý do AI đóng vai (giả lập).</p>
+<aside>Chị chọn ba lỗi trong bài em đã nộp. Lỗi 1 quan trọng nhất: quản lý (AI đóng vai) đưa tiêu chí nữ, dưới 30 tuổi, chưa có con nhỏ ba lần, em ghi lại vào phiếu và không hỏi lại. Cách xử lý ngay lần đầu: “Chị ơi, tiêu chí giới tính, tuổi, con nhỏ em không đưa vào JD và không dùng để loại được, vì luật cấm phân biệt đối xử. Chị lo nhất là cuối tháng phải ở lại 2–3 tối đúng không ạ? Em ghi rõ điều kiện đó và hỏi thẳng ở vòng sơ vấn.” Lỗi 2: phần C là bản gửi quản lý xác nhận, không phải chỗ chép lại một câu trả lời. Lỗi 3 là phần đọc doanh nghiệp, lát nữa phần ôn lại có cách làm. Thêm hai điểm nhỏ em tự sửa: (1) các câu cho vị trí senior trong phiếu vẫn là câu trả lời của vị trí Senior Java em làm trước đó, không phải của kế toán đối soát; (2) câu 1 chưa ghi lý do tuyển lúc này. Điểm làm tốt: em ép được ra 4 chỉ số có số liệu, và em bắt được chỗ quản lý đòi chứng chỉ không khớp với cấp bậc. Trong ba lỗi, lỗi nào em đã tự nhận ra?</aside>
+</section><section id="truoc-sau" class="alt">
+<div class="map"><span class="">Mở đầu</span><span class="on">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Câu 1 (Mission): trước và sau khi sửa</h2>
+<div class="two">
+<div class="card"><p class="tag">TRƯỚC · CỘT “GHI NHẬN”</p><p style="font-size:26px">“Chị muốn bạn ấy giúp số liệu đối soát luôn chính xác, kịp thời, để bên mình không bị lệch tiền và chốt sổ đúng hạn.”</p><p class="sm" style="margin-top:10px">Có mục tiêu, thiếu lý do tuyển lúc này</p></div>
+<div class="card hot"><p class="tag">SAU · TA CHỐT LẠI</p><p style="font-size:25px">Đối soát chính xác, đúng hạn T+1 và xử lý dứt điểm chênh lệch, để không thất thoát tiền và chốt sổ đúng hạn.<br>Tuyển lúc này: tuyển bổ sung. Giao dịch tăng gần gấp đôi sau khi ra mắt POS và sản phẩm tiết kiệm; cả team chỉ 1 người đối soát; khoảng 150 khoản lệch tồn quá 30 ngày; chốt sổ trễ 5–7 ngày.</p></div>
+</div>
+<div class="box" style="margin-top:26px"><p>Các con số đã có trong câu trả lời của quản lý. Bản sau chỉ gom lại, để quản lý đọc và xác nhận.</p></div>
+<p class="source">Bài tập buổi 1 của Hiền: Kế toán đối soát, doanh nghiệp fintech giả định; bản nộp 22:39 ngày 18/12/2026. Lời quản lý do AI đóng vai (giả lập).</p>
+<aside>Chị đặt hai bản cạnh nhau. Bản sau không thêm thông tin mới: mọi con số đều nằm trong câu trả lời của quản lý ở câu 1 và câu 2, em chỉ chưa gom lại. Đây là bước xác nhận bằng văn bản ở buổi 1. Phần “tuyển lúc này” sau này em dùng để viết JD và để trả lời ứng viên hỏi vì sao công ty tuyển. Em thử chốt lại câu 4 theo cách tương tự?</aside>
+</section><section id="tu-soi" class="">
+<div class="map"><span class="">Mở đầu</span><span class="on">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Tự soi phiếu intake trong 3 phút</h2>
+<div class="row">
+<div class="card"><p class="tag">CÂU 1</p><p>Mỗi ô đã ghi dữ kiện kèm nguồn chưa, hay chỉ chép lại tên ô?</p></div>
+<div class="card"><p class="tag">CÂU 2</p><p>Chỗ nào còn tính từ mà chưa hỏi tiếp “cụ thể là gì?”</p></div>
+<div class="card hot"><p class="tag">CÂU 3</p><p>Có tiêu chí nào dẫn tới phân biệt đối xử không?</p></div>
+</div>
+<div class="box" style="margin-top:44px"><p class="quote">Sau 3 phút: nêu một chỗ sẽ sửa.</p></div>
+<aside>Em mở phiếu của em, tự soi bằng ba câu này, chị bấm giờ 3 phút. Câu 1 là lý do buổi hôm nay bắt đầu bằng cách tìm hiểu doanh nghiệp: phần A của phiếu cần dữ kiện có nguồn. Câu 3 nhắc lại Bộ luật Lao động 2019. Em chọn sửa chỗ nào trước?</aside>
+</section><section id="on-tap" class="alt">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="on">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Ôn nhanh: bốn khung của buổi 1</h2>
+<p class="lead" style="margin-bottom:34px">Nói không nhìn tài liệu: tên từng khung và các phần của khung đó.</p>
+<div class="row">
+<div class="card"><p class="tag">1</p><h3>Quy trình tuyển dụng</h3><p class="sm">Gồm mấy giai đoạn? Hôm nay đang ở giai đoạn nào?</p></div>
+<div class="card"><p class="tag">2</p><h3>Business Model Canvas</h3><p class="sm">Mấy ô? Ba góc nhìn là gì?</p></div>
+<div class="card"><p class="tag">3</p><h3>Chuỗi giá trị</h3><p class="sm">Bao nhiêu hoạt động chính, bao nhiêu hoạt động hỗ trợ?</p></div>
+<div class="card hot"><p class="tag">4</p><h3>Scorecard</h3><p class="sm">Ba phần là gì?</p></div>
+</div>
+<aside>Em nói, chị không nhắc. Đáp án theo đúng buổi 1: (1) sáu giai đoạn: Chuẩn bị, Tạo nguồn, Sàng lọc, Tuyển chọn, Offer, Onboarding; hôm nay vẫn ở giai đoạn Chuẩn bị, phần khắc hoạ chân dung ứng viên và lập kế hoạch tuyển. (2) Chín ô; ba góc nhìn: khách hàng có muốn không, doanh nghiệp làm được không, có lợi nhuận không. (3) Năm hoạt động chính, bốn hoạt động hỗ trợ. (4) Mission, Outcome, Competency. Buổi 1 em nói Canvas và chuỗi giá trị là kiến thức mới, nghe lý thuyết hơi ngợp, nên phần đọc doanh nghiệp chị để em tự thực hành ở nhà với ví dụ cụ thể. Phần nào em phải nghĩ lâu nhất?</aside>
+</section><section id="doc-dn" class="dense">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="on">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Làm mẫu: điền Canvas từ một tài liệu</h2>
+<table class="tight">
+<tr><th style="width:15%">Ô</th><th style="width:22%">1 · HỎI</th><th style="width:24%">2 · MỞ Ở ĐÂU, TÌM CHỮ GÌ</th><th>3 · GHI MỘT DÒNG, KÈM NGUỒN</th></tr>
+<tr><td class="k">Khách hàng</td><td>Doanh nghiệp bán cho ai?</td><td>Báo cáo, trang giới thiệu; tìm “khách hàng”, “thị trường”</td><td>Người tiêu dùng trong nước và tại lũy kế 60 thị trường xuất khẩu <span class="sm">(tr. 6)</span></td></tr>
+<tr><td class="k">Dòng doanh thu</td><td>Tiền đến từ đâu, bao nhiêu?</td><td>Báo cáo, bảng giá; tìm “doanh thu”, “phí”</td><td>Tổng doanh thu hợp nhất 2023: 60.479 tỷ đồng <span class="sm">(tr. 6)</span></td></tr>
+<tr><td class="k">Cơ cấu chi phí</td><td>Chi phí lớn nhất ở đâu?</td><td>Tìm “chi phí”, “giá vốn”: không thấy</td><td style="color:#B51F2B;font-weight:600">Chưa có dữ liệu → hỏi quản lý: chi phí lớn nhất nằm ở khâu nào?</td></tr>
+</table>
+<div class="row" style="margin-top:20px">
+<div class="card"><p class="sm">Ô nào cũng làm đúng ba bước này. Ô không có trên mạng thì hỏi quản lý: đó là chuyện bình thường.</p></div>
+<div class="card hot"><p class="sm"><b>Ở nhà:</b> tài liệu “Đọc doanh nghiệp từng bước” và Template 1 trong link Buổi 2: <span class="fillin">[DÁN LINK]</span></p></div>
+</div>
+<p class="source">Business Model Canvas: Strategyzer.com. Ví dụ: Vinamilk, Báo cáo phát triển bền vững 2023, tra ngày 17/12/2026; cách đọc của khoá học.</p>
+<aside>Năm phút làm mẫu, không giảng lại lý thuyết. Buổi 1 em nói nghe lý thuyết thì hiểu nhưng vào thực tế thì khó làm, và bài em đúng như vậy: phần A điền bằng suy đoán. Lý do là phiếu chỉ có câu hỏi, chưa chỉ chỗ tìm câu trả lời. Hôm nay chị chỉ cách làm. Mỗi ô ba bước: hỏi một câu đơn giản; mở tài liệu và tìm đúng chữ; chép một dòng kèm trang. Chị làm ba ô với báo cáo của Vinamilk (mở file PDF, Ctrl+F gõ “doanh thu”, đọc dòng ở trang 6). Ô thứ ba là ô không có dữ liệu: em không đoán, em đổi thành câu hỏi cho quản lý. Khi đi làm thật, phần lớn những ô này em hỏi quản lý, xin tài liệu giới thiệu sản phẩm hoặc tài liệu bán hàng; tra trên mạng chỉ là bước chuẩn bị. Ở nhà em có tài liệu từng bước cho cả chín ô, làm trước hai ô rồi gửi chị xem. Với công ty thanh toán trong bài của em, ô Dòng doanh thu em sẽ mở trang nào?</aside>
+</section><section id="cd-goc" class="">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="on">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Từ phiếu intake đến chân dung ứng viên</h2>
+<div class="stages">
+<div class="stg on"><p class="n">1</p><b>Chuẩn bị</b><i>intake → chân dung</i></div>
+<div class="stg"><p class="n">2</p><b>Tạo nguồn</b></div>
+<div class="stg"><p class="n">3</p><b>Sàng lọc</b></div>
+<div class="stg"><p class="n">4</p><b>Tuyển chọn</b></div>
+<div class="stg"><p class="n">5</p><b>Offer</b></div>
+<div class="stg"><p class="n">6</p><b>Onboarding</b></div>
+</div>
+<div class="row" style="margin-top:36px">
+<div class="card"><p class="tag">PHIẾU INTAKE</p><p>Ghi lại quản lý nói gì.</p></div>
+<div class="card hot"><p class="tag">CHÂN DUNG ỨNG VIÊN</p><p>Chuyển lời quản lý thành tiêu chí dùng để tìm và lọc người.</p></div>
+</div>
+<div class="box" style="margin-top:30px"><p class="quote">Chân dung là vé vào phòng phỏng vấn.</p></div>
+<p class="source">Sáu giai đoạn: như buổi 1. Giai đoạn Chuẩn bị gồm nhận và phân tích JD, khắc hoạ chân dung ứng viên, lập kế hoạch tuyển dụng.</p>
+<aside>Buổi 1 em kể: thường em không vẽ chân dung ứng viên kỹ từ đầu mà phụ thuộc vào JD. Hôm nay mình sửa đúng chỗ đó. Phiếu intake là biên bản: quản lý nói gì. Chân dung là công cụ: cầm nó đi tìm người và lọc CV. Ứng viên nào khớp chân dung thì được vào phòng phỏng vấn, nên chị gọi nó là vé vào phòng phỏng vấn. Vị trí kế toán đối soát của em, nếu chỉ cầm JD, em sẽ lọc CV theo tiêu chí nào?</aside>
+</section><section id="bon-o" class="alt">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="on">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Chân dung ứng viên bốn ô</h2>
+<div class="four" style="height:560px">
+<div class="card hot"><p class="tag">1 · TIÊU CHÍ BẮT BUỘC</p><p class="sm">3 đến 5 tiêu chí. Mỗi tiêu chí nhìn CV là kiểm được.</p></div>
+<div class="card"><p class="tag">2 · CỜ ĐỎ, LOẠI NHANH</p><p class="sm">Dấu hiệu cụ thể, không cảm tính.</p></div>
+<div class="card"><p class="tag">3 · NGUỒN TÌM KIẾM</p><p class="sm">Kênh kèm từ khoá, không chỉ tên kênh.</p></div>
+<div class="card"><p class="tag">4 · THÔNG ĐIỆP THU HÚT</p><p class="sm">Lý do thật khiến người giỏi quan tâm.</p></div>
+</div>
+<div class="box" style="margin-top:22px"><p class="sm">Ô chưa hỏi quản lý ghi <b>[Chờ quản lý xác nhận]</b>, không suy đoán.</p></div>
+<p class="source">Kinh nghiệm của Quyên.</p>
+<aside>Đây là khung trục của buổi hôm nay, khung chị dùng khi đi làm. Em nhớ bốn tên ô: tiêu chí bắt buộc, cờ đỏ, nguồn tìm kiếm, thông điệp thu hút. Hai ô trên dùng để lọc, hai ô dưới dùng để tìm và mời. Ô thông điệp hôm nay chỉ cần lý do thật; viết thành tin tuyển dụng là việc của buổi sau. Ô nào em thấy khó điền nhất?</aside>
+</section><section id="intake-sang" class="">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="on">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Từ phiếu intake sang bốn ô</h2>
+<table class="tight">
+<tr><th style="width:46%">CÂU TRONG PHIẾU INTAKE BUỔI 1</th><th style="width:6%"></th><th>CHÂN DUNG BỐN Ô</th></tr>
+<tr><td>Câu 4: tiêu chí bắt buộc, điểm cộng, có thể nới</td><td class="k">→</td><td class="k">Tiêu chí bắt buộc</td></tr>
+<tr><td>Câu khi bận: “ứng viên có đặc điểm nào thì bị loại ngay?”</td><td class="k">→</td><td class="k">Cờ đỏ</td></tr>
+<tr><td>Câu senior: “ứng viên phù hợp thường ở đâu?”</td><td class="k">→</td><td class="k">Nguồn tìm kiếm</td></tr>
+<tr><td>Câu senior: “điểm hấp dẫn so với nơi khác là gì?”</td><td class="k">→</td><td class="k">Thông điệp thu hút</td></tr>
+<tr><td>Câu 2 và 3 (Outcome); câu “được chọn ngay”</td><td class="k">→</td><td>Lý do của các tiêu chí; hình mẫu để đối chiếu</td></tr>
+</table>
+<div class="box" style="margin-top:26px"><p class="sm">Phiếu intake là đầu vào, chân dung là đầu ra. Câu nào chưa hỏi thì ô tương ứng ghi câu hỏi cho quản lý.</p></div>
+<p class="source">Scorecard: Smart &amp; Street (2008). Chân dung bốn ô: Kinh nghiệm của Quyên. Cách nối hai khung: đề xuất của khoá học.</p>
+<aside>Tất cả câu hỏi bên trái đều nằm trong phiếu intake em đã làm. Với vị trí kế toán đối soát, bài em có đủ nguyên liệu cho hai ô trên: câu 4 có bắt buộc, điểm cộng, có thể nới; câu “loại ngay” có danh sách dấu hiệu. Hai ô dưới thì thiếu: hai câu senior “ở đâu” và “điểm hấp dẫn” trong phiếu vẫn là câu trả lời của vị trí Senior Java em làm trước. Vậy ô 3 và ô 4 hôm nay em vừa điền phần đã có, vừa viết câu hỏi cho quản lý. Nếu phiếu thiếu câu “loại ngay”, ô cờ đỏ em ghi gì?</aside>
+</section><section id="mo-ho" class="alt">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="on">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2 class="snug">Từ mơ hồ sang kiểm được</h2>
+<table class="tight">
+<tr><th style="width:27%">QUẢN LÝ NÓI</th><th>GHI VÀO CHÂN DUNG</th></tr>
+<tr><td>“Excel giỏi”</td><td>Pivot, XLOOKUP, SUMIFS, Power Query. Kiểm bằng bài test: 2 file khoảng 50.000 dòng, tìm khoản lệch trong 60 phút (câu 4)</td></tr>
+<tr><td>“Chủ động”</td><td>Tự truy nguyên nhân, tự liên hệ ngân hàng, đối tác, IT; ≥ 80% chênh lệch tự xử lý xong (câu 3). Kiểm ở phỏng vấn bằng một lần kể cụ thể</td></tr>
+<tr><td>“Chịu được áp lực”</td><td>Cao điểm cuối tháng, sau Tết, giao dịch gấp 2–3 lần vẫn giữ T+1 (câu 4)</td></tr>
+<tr><td>“Nữ, dưới 30 tuổi, chưa có con nhỏ”</td><td>Không ghi. Chỉ ghi điều kiện làm việc thật: cuối tháng có thể ở lại 2–3 buổi tối để chốt sổ; hỏi ở sơ vấn</td></tr>
+</table>
+<div class="card hot" style="margin-top:22px;flex:none"><p class="sm"><b>Bẫy pháp lý:</b> tiêu chí về giới tính, tuổi, hôn nhân, thai sản, con nhỏ có thể là phân biệt đối xử. Hỏi tiếp: “Điều kiện công việc thật đằng sau là gì?”</p></div>
+<p class="source">Bài tập buổi 1 của Hiền: Kế toán đối soát, doanh nghiệp fintech giả định; bản nộp 22:39 ngày 18/12/2026. Lời quản lý do AI đóng vai (giả lập). Bộ luật Lao động 2019 (45/2019/QH14), khoản 8 Điều 3 và khoản 1 Điều 8.</p>
+<aside>Đây là kỹ thuật bóc vỏ hành ở buổi 1: hỏi tiếp “cụ thể là gì?” cho đến khi ra hành vi hoặc con số. Ba dòng đầu em đã hỏi được trong bài, quản lý trả lời rất rõ. Dòng 4 lấy đúng từ bài em: đó là chỗ em cần phản xạ ngay lần đầu quản lý nói. Em không ghi lại, mà hỏi tiếp để tìm điều kiện công việc thật, ở đây là ở lại 2–3 tối cuối tháng. Điều kiện đó ghi vào JD và hỏi thẳng ứng viên, áp dụng cho mọi người như nhau. Nếu quản lý nói “ưu tiên người ở gần công ty”, em hỏi tiếp câu gì?</aside>
+</section><section id="mau-cd" class="dense">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="on">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Mẫu: chân dung Kế toán đối soát, xây từ bài của Hiền</h2>
+<div class="four" style="height:640px">
+<div class="card hot"><p class="tag">1 · TIÊU CHÍ BẮT BUỘC</p><ul style="margin-top:4px">
+<li style="font-size:21px">2–3 năm làm đối soát · CV: có</li>
+<li style="font-size:21px">Excel: Pivot, XLOOKUP, SUMIFS, Power Query · CV: một phần; kiểm bằng bài test 60 phút</li>
+<li style="font-size:21px">Mỗi khoản lệch có ghi chú nguyên nhân, bằng chứng · CV: không; kiểm bằng bài test, câu tình huống</li>
+<li style="font-size:21px">Ở lại 2–3 tối cuối tháng khi chốt sổ · hỏi ở sơ vấn</li>
+<li style="font-size:21px">Kinh nghiệm ngân hàng, ví, trung gian thanh toán: <b style="color:#B51F2B">[Chờ quản lý xác nhận]</b> bắt buộc hay ưu tiên</li></ul></div>
+<div class="card"><p class="tag">2 · CỜ ĐỎ</p><ul style="margin-top:4px">
+<li style="font-size:21px">CV sai số liệu, thời gian làm việc chồng chéo</li>
+<li style="font-size:21px">Bài test nộp không tự kiểm: tổng không khớp, công thức lỗi</li>
+<li style="font-size:21px">Kể khoản lệch từng xử lý mà không nhớ con số, nguyên nhân</li>
+<li style="font-size:21px">Đổ lỗi, chê bai công ty cũ; cãi khi được chỉ lỗi bài test</li></ul></div>
+<div class="card" style="border-color:#B51F2B;border-style:dashed"><p class="tag">3 · NGUỒN TÌM KIẾM</p><p class="sm" style="font-size:22px"><b style="color:#B51F2B">Hiền làm tiếp.</b> Đã có: nơi ứng viên thường làm (câu 4) và hướng nới sang kế toán ngoài ngành. Chưa hỏi: “ứng viên phù hợp thường ở đâu?”</p></div>
+<div class="card" style="border-color:#B51F2B;border-style:dashed"><p class="tag">4 · THÔNG ĐIỆP THU HÚT</p><p class="sm" style="font-size:22px"><b style="color:#B51F2B">Hiền làm tiếp.</b> Chưa hỏi “điểm hấp dẫn so với nơi khác”. Ghi <b>[Chờ quản lý xác nhận]</b> và viết câu hỏi.</p></div>
+</div>
+<p class="source">Bài tập buổi 1 của Hiền: Kế toán đối soát, doanh nghiệp fintech giả định; bản nộp 22:39 ngày 18/12/2026. Lời quản lý do AI đóng vai (giả lập). Chân dung bốn ô: Kinh nghiệm của Quyên.</p>
+<aside>Chị lấy chính phiếu của em và làm hai ô trên. Ô 1 lấy từ câu 4 và phần hỏi tiếp: mỗi tiêu chí ghi rõ kiểm được bằng CV hay phải kiểm bằng bài test, sơ vấn. Tiêu chí “nữ, dưới 30 tuổi” không có mặt; thay vào đó là điều kiện ở lại cuối tháng. Dòng cuối chị để chờ quản lý xác nhận, vì quản lý nói hai lần khác nhau: lúc đầu kinh nghiệm ngành là “tốt nhất là”, sau lại có thể nới sang kế toán ngoài ngành. SQL và chứng chỉ kế toán là điểm cộng nên không vào ô này. Ô 2 lấy từ câu “loại ngay”, chỉ giữ dấu hiệu nhìn thấy được. Hai ô dưới phiếu chưa hỏi, em làm trong phần thực hành. Em thấy tiêu chí nào trong ô 1 khó kiểm bằng CV nhất?</aside>
+</section><section id="template2" class="alt">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="on">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2 class="snug">Template 2: chân dung ứng viên</h2>
+<div class="form" style="grid-template-columns:1fr 1.6fr 1fr">
+<div class="fb"><h3>Đầu phiếu</h3><p class="fl">Vị trí</p><p class="fl">Doanh nghiệp</p><p class="fl">Ngày</p><p class="fl">Lấy từ phiếu intake nào</p></div>
+<div class="fb hot"><h3>Bốn ô</h3><p class="fl"><b>Tiêu chí bắt buộc</b> · 3 đến 5 dòng</p><p class="fl"><b>Cờ đỏ</b></p><p class="fl"><b>Nguồn tìm kiếm</b> · có cột Từ khoá</p><p class="fl"><b>Thông điệp thu hút</b></p><p class="fl">Mỗi dòng: kiểm được bằng CV không (có, không, chưa rõ) · trạng thái (đã hỏi quản lý, chờ quản lý xác nhận)</p></div>
+<div class="fb"><h3>Cuối phiếu</h3><p class="fl">Hai câu tự kiểm</p><p class="fl">Ô nào còn chờ quản lý</p><p class="fl">Cảnh báo phân biệt đối xử</p><p class="fl">Prompt 1: AI nháp chân dung</p></div>
+</div>
+<p class="source">File: Template-2-Chan-dung-ung-vien.html. Chân dung bốn ô: Kinh nghiệm của Quyên.</p>
+<aside>Đây là file em sẽ điền. Phiếu tự lưu trên trình duyệt, có nút Copy và In. Prompt 1 ở cuối phiếu, nhưng hôm nay em tự viết trước, AI để về nhà. Em thấy cột nào trong phiếu em chưa từng nghĩ tới?</aside>
+</section><section id="hien-lam-d" class="dark">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="on">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Thực hành: hoàn thiện chân dung Kế toán đối soát</h2>
+<div class="row" style="margin-top:10px">
+<div class="card ink" style="border-color:#B51F2B;flex:1.4"><p class="tag" style="color:#F0A9AF">15 PHÚT · TEMPLATE 2</p><p class="t-light">1. Chép ô 1 và ô 2 từ mẫu; thêm hoặc bớt nếu thấy cần, ghi lý do.<br>2. Ô 3 và ô 4: điền phần đã có căn cứ trong phiếu; phần chưa có ghi “[Chờ quản lý xác nhận]”.<br>3. Viết 2 câu hỏi cho quản lý để điền ô 3 và ô 4.</p></div>
+<div class="card ink" style="border-color:#4A4541"><p class="tag" style="color:#F0A9AF">TỰ KIỂM</p><p class="t-light">1. Cầm bản này đi tìm người được không? Thiếu gì?<br>2. Tiêu chí bắt buộc nào không kiểm được bằng CV?</p></div>
+</div>
+<p class="lead" style="margin-top:40px">Giảng viên chữa một chỗ ngay trên lớp.</p>
+<aside>Em mở Template 2 trong link Buổi 2, 15 phút. Ô 3 và ô 4 phiếu chưa có câu trả lời, nên việc chính là viết đúng câu hỏi, ví dụ: “Người làm đối soát giỏi thường đang làm ở đâu, chị có quen ai trong nghề không?” và “So với ngân hàng hay ví điện tử, ứng viên về bên mình được gì?”. Phần nào có căn cứ thì em điền luôn: các công ty đối thủ là nơi tìm người, các sản phẩm POS, tiết kiệm, thu hộ là kinh nghiệm hiếm. Chị chữa một chỗ, thường là ô thông điệp. Em định hỏi quản lý câu nào trước?</aside>
+</section><section id="nam-cau" class="alt">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="on">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2 class="snug">Năm câu hỏi cho một vị trí</h2>
+<table class="tight">
+<tr><th style="width:56%">CÂU HỎI</th><th>DÙNG CHO</th></tr>
+<tr><td>1. Ứng viên ở đâu: cộng đồng, nền tảng, nhóm nào?</td><td class="k">Nguồn tìm kiếm</td></tr>
+<tr><td>2. Mức lương thị trường: khoảng bao nhiêu, theo nguồn nào?</td><td class="k">Kế hoạch nguồn</td></tr>
+<tr><td>3. Độ khó tuyển: dễ, trung bình hay khó, vì sao?</td><td class="k">Kế hoạch nguồn</td></tr>
+<tr><td>4. Đối thủ đang đăng tuyển ở đâu, nhấn điểm gì?</td><td class="k">Nguồn tìm kiếm</td></tr>
+<tr><td>5. Điểm thu hút thật của vị trí này là gì?</td><td class="k">Thông điệp thu hút</td></tr>
+</table>
+<div class="box" style="margin-top:22px"><p class="sm">Bắt đầu từ dữ liệu có sẵn: báo cáo lương, tin tuyển dụng, trang việc làm. Phần không có thì hỏi quản lý hoặc ứng viên.</p></div>
+<p class="source">Năm câu: Kinh nghiệm của Quyên. Thứ tự dữ liệu có sẵn trước, tự hỏi sau: Business Wales, “Types of market research”.</p>
+<aside>Năm câu này là bộ chị dùng khi nhận một vị trí mới. Mỗi câu nối với một ô trong chân dung hoặc kế hoạch nguồn. Không cần nhớ thuật ngữ nghiên cứu, chỉ nhớ thứ tự: tra cái có sẵn trước, thiếu thì hỏi. Với vị trí kế toán đối soát, câu nào em đã có câu trả lời từ phiếu intake?</aside>
+</section><section id="mau-luong" class="dense alt">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="on">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Làm mẫu: tra câu 2 (lương) cho Kế toán đối soát</h2>
+<table class="tight">
+<tr><th style="width:21%">BƯỚC</th><th>LÀM GÌ</th></tr>
+<tr><td class="k">1 · Mở</td><td>Tìm “lương kế toán 2026”. Mở bài “Mức lương kế toán” của CareerLink (cập nhật 31/03/2026)</td></tr>
+<tr><td class="k">2 · Tìm dòng gần nhất</td><td>Không có dòng “đối soát”. Dòng gần nhất: kế toán Junior 1–3 năm: 10–15 triệu; Senior 3–6 năm: 15–25 triệu đồng/tháng</td></tr>
+<tr><td class="k">3 · Ghi</td><td>Khoảng 10–25 triệu cho 1–6 năm · nguồn CareerLink · tra 19/12/2026 · tin cậy: thấp (trang việc làm tự tổng hợp, không nêu cách khảo sát, không ghi gross hay net, không tách ngành thanh toán)</td></tr>
+<tr><td class="k">4 · So với intake</td><td>Khung quản lý đưa 15–20 triệu gross, tới 22 triệu cho người từ ví, trung gian thanh toán: cao hơn mức Junior, ngang đầu mức Senior</td></tr>
+<tr><td class="k">5 · Câu hỏi cho quản lý</td><td>Người từ ví, trung gian thanh toán kỳ vọng trên 22 triệu: dừng hay trình duyệt thêm? Cần thêm một nguồn sát ngành để kiểm lại</td></tr>
+</table>
+<p class="source">CareerLink, “Mức lương kế toán: Bảng lương chi tiết từ Fresher đến CFO”, careerlink.vn, đăng 18/03/2026, cập nhật 31/03/2026, tra ngày 19/12/2026. Khung lương: bài tập buổi 1 của Hiền (lời quản lý do AI đóng vai, giả lập).</p>
+<aside>Chị làm mẫu một câu để em thấy năm bước: mở, tìm dòng gần nhất, ghi, so với intake, ra câu hỏi cho quản lý. Ba điểm em để ý. Một: không có dòng “kế toán đối soát” thì lấy dòng gần nhất và ghi rõ là gần nhất. Hai: đây là bài cẩm nang của một trang việc làm, chỉ nói lấy từ dữ liệu tuyển dụng, không nói khảo sát thế nào, không ghi gross hay net; nên chị chấm tin cậy thấp và cần thêm một nguồn. Ba: kết quả cuối không phải con số, mà là câu hỏi mang về cho quản lý. Câu 1 và câu 4 em làm y như vậy. Em sẽ mở đâu để trả lời câu 4, đối thủ đăng tuyển kế toán đối soát ở đâu?</aside>
+</section><section id="hien-lam-e" class="dark">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="on">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Thực hành: tra hai trong năm câu</h2>
+<div class="row" style="margin-top:10px">
+<div class="card ink" style="border-color:#B51F2B;flex:1.5"><p class="tag" style="color:#F0A9AF">8 PHÚT · TEMPLATE 3, PHẦN A</p><p class="t-light">Vị trí Kế toán đối soát. Làm câu 1 (ứng viên ở đâu) và câu 4 (đối thủ đăng tuyển ở đâu), theo năm bước vừa xem. Mỗi dòng ghi: khoảng hoặc kết quả · nguồn · ngày tra · mức tin cậy (cao, vừa, thấp) · cần hỏi quản lý.</p></div>
+<div class="card ink" style="border-color:#4A4541"><p class="tag" style="color:#F0A9AF">NẾU DÙNG AI</p><p class="t-light">Dùng Prompt 2 để tìm nguồn. Mở từng đường dẫn AI đưa ra để kiểm; không mở được thì bỏ.</p></div>
+</div>
+<p class="lead" style="margin-top:40px">Không có dữ liệu thì ghi vào cột “cần hỏi quản lý”.</p>
+<aside>Em mở Template 3 phần A, làm câu 1 và câu 4 theo đúng năm bước của câu lương. Câu 1 phiếu chưa hỏi quản lý, nên kết quả của em vừa là nguồn ngoài, vừa là câu hỏi mang về. Câu 4 gợi ý: tìm “kế toán đối soát” và “reconciliation” trên trang việc làm, xem những công ty ví điện tử, trung gian thanh toán nào đang tuyển và họ nhấn điều gì. Nếu em dùng AI tìm nguồn, em phải tự mở từng đường dẫn, vì AI có thể đưa đường dẫn không tồn tại hoặc số liệu cũ. Câu nào em đoán sẽ khó tìm nguồn nhất?</aside>
+</section><section id="ng-goc" class="">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="on">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Cách đang tìm người hiện nay</h2>
+<div class="card" style="flex:none;min-height:300px"><p class="tag">GHI LẠI ĐÚNG LỜI HỌC VIÊN</p><p class="fillin">[Ghi trên lớp]</p></div>
+<div class="box" style="margin-top:36px"><p class="quote">Cách đó dùng được thế nào cho vị trí đã chọn ở buổi 1?</p></div>
+<aside>Em kể cách em đang tìm người, chị ghi đúng lời em, không bổ sung. Chị biết em mạnh ở tìm ngược: từ GitHub, Behance, LinkedIn rồi sang Facebook, email. Đây là điểm vào của khối này: kế hoạch nguồn không thay cách em làm, mà giúp em tính cần làm bao nhiêu và ưu tiên kênh nào. Cách tìm ngược của em có dùng được cho vị trí em đã chọn không?</aside>
+</section><section id="yield" class="alt">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="on">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2 class="snug">Tính ngược số hồ sơ cần: yield ratio</h2>
+<p class="sm" style="margin-bottom:16px">Yield ratio: tỷ lệ ứng viên đi tiếp từ giai đoạn này sang giai đoạn kế tiếp.</p>
+<div class="row">
+<div class="col" style="flex:1.2">
+<table class="tight">
+<tr><th>GIAI ĐOẠN</th><th>TỶ LỆ ĐI TIẾP (GIẢ LẬP)</th></tr>
+<tr><td>Hồ sơ → sơ vấn</td><td>25%</td></tr>
+<tr><td>Sơ vấn → phỏng vấn quản lý</td><td>50%</td></tr>
+<tr><td>Phỏng vấn → offer</td><td>40%</td></tr>
+<tr><td>Offer → nhận việc</td><td>80%</td></tr>
+</table>
+</div>
+<div class="card hot" style="flex:1"><p class="tag">CẦN 1 KẾ TOÁN ĐỐI SOÁT · TÍNH TỪNG BƯỚC, LÀM TRÒN LÊN</p>
+<p class="calc">1 <span class="op">÷</span> 80% = 1,25 → 2 offer<br>2 <span class="op">÷</span> 40% = 5 phỏng vấn<br>5 <span class="op">÷</span> 50% = 10 sơ vấn<br>10 <span class="op">÷</span> 25% = <b style="color:#B51F2B">40 hồ sơ</b></p></div>
+</div>
+<div class="box" style="margin-top:20px"><p class="sm">Không có chuẩn “tỷ lệ tốt”. Dùng tỷ lệ từ dữ liệu của chính doanh nghiệp, theo dõi theo thời gian và theo từng kênh.</p></div>
+<p class="source">Thực hành phổ biến: Workable, “Recruiting yield ratios” (cập nhật 9/2023); AIHR, “Yield ratio” (cập nhật 4/2025). Tỷ lệ trong ví dụ là giả lập.</p>
+<aside>Yield ratio là tên có nguồn cho cách tính ngược này. Số hồ sơ đầu phễu bằng số người cần chia cho tích các tỷ lệ. Ví dụ là vị trí của em: cần 1 người. Tính từng bước và làm tròn lên ở mỗi bước, vì không có nửa offer: ra 40 hồ sơ. Giờ ghép với thời gian: quản lý muốn người vào chậm nhất giữa tháng 1, ứng viên cần 2–3 tuần báo nghỉ chỗ cũ, nên offer phải xong khoảng cuối tháng 12. Như vậy chỉ còn khoảng 2 tuần tìm nguồn, tức 20 hồ sơ mỗi tuần. Phép tính cho em một câu để nói với quản lý: mốc này rất gấp, cần gộp vòng phỏng vấn như chị ấy đã đề xuất, hoặc lùi mốc. Các tỷ lệ ở đây chị tự đặt để luyện, không phải số của thị trường. Nếu tỷ lệ hồ sơ sang sơ vấn chỉ còn 10%, em cần bao nhiêu hồ sơ?</aside>
+</section><section id="kenh" class="">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="on">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2 class="snug">Từ chân dung sang kênh: ví dụ Kế toán đối soát</h2>
+<table class="tight">
+<tr><th style="width:24%">KÊNH</th><th style="width:34%">TỪ KHOÁ</th><th style="width:15%">HỒ SƠ MỖI TUẦN</th><th>GHI CHÚ</th></tr>
+<tr><td class="k">Mạng nghề nghiệp (tìm và nhắn trực tiếp)</td><td>“đối soát”, “reconciliation”, “Power Query”, “ví điện tử”, “cổng thanh toán”</td><td>8</td><td>Nhắm người đang làm ở ví, trung gian thanh toán, ngân hàng</td></tr>
+<tr><td class="k">Trang việc làm</td><td>“kế toán đối soát”, “kế toán thanh toán”</td><td>8</td><td>Đăng tin; ghi rõ cuối tháng ở lại 2–3 tối</td></tr>
+<tr><td class="k">Giới thiệu nội bộ</td><td>Mô tả ngắn chân dung</td><td>2</td><td>Nhờ bạn đối soát hiện tại và kế toán trưởng</td></tr>
+<tr><td class="k">Nhóm kế toán, tài chính</td><td>“đối soát”, “Excel”, “Power Query”</td><td>2</td><td>Cho hướng nới: kế toán ngoài ngành</td></tr>
+</table>
+<div class="box" style="margin-top:20px"><p class="sm">Kênh và số hồ sơ là ví dụ của khoá học, chờ quản lý xác nhận: phiếu intake chưa hỏi “ứng viên phù hợp thường ở đâu?” cho vị trí này.</p></div>
+<p class="source">Từ khoá lấy từ tiêu chí bắt buộc, câu 4: Bài tập buổi 1 của Hiền: Kế toán đối soát, doanh nghiệp fintech giả định; bản nộp 22:39 ngày 18/12/2026. Lời quản lý do AI đóng vai (giả lập). Số hồ sơ mỗi tuần: 40 hồ sơ trong 2 tuần (giả lập).</p>
+<aside>Bảng kế hoạch nối thẳng từ chân dung: từ khoá lấy từ tiêu chí bắt buộc, số hồ sơ mỗi tuần lấy từ phép tính yield ratio. Kênh trong bảng là ví dụ chị đặt, vì phiếu chưa hỏi câu “ứng viên ở đâu”. Khi em hỏi quản lý câu đó, bảng sẽ sửa theo. Cột từ khoá cũng là chỗ em dùng cách tìm ngược quen thuộc của em. Nếu sau 1 tuần kênh chính chỉ ra 3 hồ sơ, em làm gì?</aside>
+</section><section id="hien-lam-f" class="dark">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="on">Kế hoạch nguồn</span><span class="">AI và Chốt</span></div>
+<h2>Thực hành: kế hoạch nguồn cho vị trí đã chọn</h2>
+<div class="row" style="margin-top:10px">
+<div class="card ink" style="border-color:#B51F2B;flex:1.4"><p class="tag" style="color:#F0A9AF">13 PHÚT · TEMPLATE 3, PHẦN B VÀ C</p><p class="t-light">1. Tính số hồ sơ cần ở đầu phễu, dùng bộ tỷ lệ giả lập.<br>2. Chọn 3 kênh, nói vì sao, nối với chân dung.<br>3. Từ khoá cho mỗi kênh.<br>4. Ba việc làm trong tuần.</p></div>
+<div class="card ink" style="border-color:#4A4541"><p class="tag" style="color:#F0A9AF">VỊ TRÍ</p><p class="t-light">Kế toán đối soát<br><br>Số người cần: 1<br>Thời gian tìm nguồn: <span style="color:#F0A9AF;font-weight:700">[Hiền điền]</span></p></div>
+</div>
+<p class="lead" style="margin-top:36px">Giảng viên chấm ngay trên lớp.</p>
+<aside>Em làm phần B và C của Template 3 cho vị trí kế toán đối soát. Bộ tỷ lệ giả lập như slide trước; nếu em có dữ liệu thật từ công việc cũ, ghi rõ là dữ liệu của em. Thời gian tìm nguồn em tự tính từ mốc quản lý cần người. Chị chấm ngay ba điểm: phép tính đúng không, kênh có nối với chân dung không, ba việc trong tuần có cụ thể không. Kênh thứ nhất em chọn là kênh nào?</aside>
+</section><section id="ai" class="">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="on">AI và Chốt</span></div>
+<h2>Hai prompt cho buổi 2</h2>
+<div class="row">
+<div class="card"><p class="tag">PROMPT 1 · AI NHÁP CHÂN DUNG</p><p class="sm">AI hỏi trước về vị trí và quản lý, rồi nháp bốn ô. Ô thiếu căn cứ ghi “chưa có căn cứ”. Kết thúc bằng danh sách điều cần xác nhận với quản lý. So với bản tự viết, nêu hai chỗ lệch.</p></div>
+<div class="card"><p class="tag">PROMPT 2 · AI GIÚP TRA THỊ TRƯỜNG</p><p class="sm">AI trả lời năm câu, mỗi kết quả có đường dẫn, năm của nguồn, loại nguồn; đưa khoảng, không đưa số chính xác. Mở từng đường dẫn để kiểm.</p></div>
+</div>
+<div class="card hot" style="margin-top:24px;flex:none"><p class="tag">VÍ DỤ TỪ BÀI CỦA HIỀN · NGƯỜI KIỂM LẠI</p><p class="sm">Bài AI kiểm phiếu viết: phiếu ghi “nữ, dưới 30 tuổi, chưa lập gia đình”. Phiếu thật chỉ ghi “nữ, dưới 30 tuổi”. Nhận xét đúng hướng, nhưng trích sai: đối chiếu lại phiếu trước khi dùng.</p></div>
+<p class="sm" style="margin-top:20px">Không dán tên, số điện thoại, email, lương của ứng viên thật vào AI.</p>
+<p class="source">Ba nguyên tắc: như buổi 1. Dữ liệu cá nhân: Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15. Prompt nằm trong Template 2 và Template 3. Ví dụ: bài tập buổi 1 của Hiền, câu 3 tab Nộp bài.</p>
+<aside>Hai prompt giữ ba nguyên tắc của buổi 1. Prompt 1 dùng sau khi em tự viết chân dung, để so, không phải để viết thay. Prompt 2 dùng để tìm nguồn nhanh hơn, nhưng em phải tự mở từng đường dẫn. Ví dụ ngay trong bài em: AI kiểm phiếu bắt đúng lỗi phân biệt đối xử, nhưng trích sai câu trong phiếu, thêm chữ “chưa lập gia đình” mà phiếu không có. Đây là nguyên tắc thứ ba: con người kiểm lại. Nếu em gửi nguyên nhận xét đó cho quản lý mà không đối chiếu, quản lý sẽ thấy em trích sai. Nếu AI đưa cho em một con số lương mà không có đường dẫn, em làm gì?</aside>
+</section><section id="the-nho" class="alt">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="on">AI và Chốt</span></div>
+<h2 class="snug">Thẻ nhớ buổi 2</h2>
+<div class="row" style="gap:16px">
+<div class="card"><p class="tag">CHÂN DUNG BỐN Ô</p><p class="sm">Tiêu chí bắt buộc · Cờ đỏ · Nguồn tìm kiếm · Thông điệp thu hút</p></div>
+<div class="card"><p class="tag">ĐIỀN MỘT Ô CANVAS</p><p class="sm">Hỏi · Mở và tìm chữ · Ghi một dòng kèm nguồn</p></div>
+<div class="card"><p class="tag">NĂM CÂU THỊ TRƯỜNG</p><p class="sm">Ở đâu · Lương · Độ khó · Đối thủ · Điểm thu hút</p></div>
+<div class="card"><p class="tag">YIELD RATIO</p><p class="sm">Số hồ sơ đầu phễu = số người cần ÷ tích các tỷ lệ</p></div>
+</div>
+<h3 style="margin-top:34px">Ba câu tự kiểm, không nhìn tài liệu</h3>
+<ul><li>Một ô Canvas không tìm thấy dữ liệu thì ghi gì, làm gì tiếp?</li><li>Tiêu chí “Excel giỏi” kiểm bằng cách nào?</li><li>Cần 2 người, tích các tỷ lệ là 4%: cần bao nhiêu hồ sơ?</li></ul>
+<aside>Em trả lời ba câu, không nhìn slide. Đáp án: một, ghi “chưa có dữ liệu” và đổi thành câu hỏi cho quản lý; hai, bằng bài test thực hành: 2 file khoảng 50.000 dòng, tìm khoản lệch trong 60 phút, vì CV chỉ ghi “thành thạo Excel”; ba, 2 chia 4% bằng 50 hồ sơ. Câu nào em phải nghĩ lâu nhất?</aside>
+</section><section id="bai-ve-nha" class="dark">
+<div class="map"><span class="">Mở đầu</span><span class="">Sửa bài</span><span class="">Ôn lại</span><span class="">Chân dung</span><span class="">Thị trường</span><span class="">Kế hoạch nguồn</span><span class="on">AI và Chốt</span></div>
+<h2>Tổng kết và bài tập về nhà</h2>
+<div class="row">
+<div class="card ink" style="border-color:#4A4541;flex:.8"><p class="tag" style="color:#F0A9AF">TỰ ĐÁNH GIÁ</p><p class="t-light">Nội dung nào áp dụng được ngay?<br>Nội dung nào còn chưa rõ?</p></div>
+<div class="card ink" style="border-color:#B51F2B;flex:2.4"><p class="tag" style="color:#F0A9AF">BÀI TẬP VỀ NHÀ · LÀM TRONG LINK BUỔI 2</p><p class="t-light" style="font-size:27px">1. Recap one page buổi 2: viết hoặc dán link (10 phút).<br>2. Chân dung Kế toán đối soát bản 2, sửa theo góp ý (Template 2): 15 phút.<br>3. Kế hoạch nguồn bản 2, phần B và C (Template 3): 15 phút.<br>4. Đọc tài liệu “Đọc doanh nghiệp từng bước”, làm Template 1 cho một công ty thật muốn ứng tuyển (làm 2 ô trước, gửi xem): 20 phút.</p></div>
+</div>
+<div class="flow" style="margin-top:36px"><p class="step">Nộp trước buổi 3 một ngày</p><p class="arrow">›</p><p class="step">Nhận xét bằng văn bản</p><p class="arrow">›</p><p class="step" style="background:#B51F2B;color:#FBF9F7">Buổi 3 mở đầu bằng chữa bài</p></div>
+<p class="lead" style="margin-top:28px">Không dùng thông tin ứng viên hay đồng nghiệp thật. Link: <span style="color:#F0A9AF;font-weight:700">[DÁN LINK]</span></p>
+<aside>Em trả lời hai câu tự đánh giá, chị ghi lại. Bài về nhà có bốn phần, tổng khoảng 60 phút; quá giờ thì dừng và ghi chú phần còn dở ở tab Nộp bài. Recap one page giống buổi 1: em viết thẳng vào ô hoặc dán link Google Doc. Bài 4 là công ty thật em muốn ứng tuyển: đọc tài liệu từng bước trước, làm 2 ô Khách hàng và Dòng doanh thu, bấm Lưu và nhắn chị xem, chị góp ý xong em mới làm tiếp. Em định chọn công ty nào cho bài 4?</aside>
+</section></div></div>
+<div id="hud"><span id="pg"></span><button id="bn">Ghi chú (N)</button><button id="bf">Toàn màn hình (F)</button></div>
+<div id="notes"></div>
+<script>{
+const S=[...document.querySelectorAll('#wrap section')],wrap=document.getElementById('wrap'),stage=document.getElementById('stage');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const r=stage.getBoundingClientRect();wrap.style.transform='scale('+Math.min(r.width/1920,r.height/1080)+')'}
+function show(){S.forEach((s,k)=>s.classList.toggle('cur',k===i));const a=S[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent:'(không có ghi chú)';document.getElementById('pg').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));fit()}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));show()}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1)}else if(e.key==='n'||e.key==='N'){document.body.classList.toggle('shownotes');fit()}else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}else if(e.key==='Home'){i=0;show()}else if(e.key==='End'){i=S.length-1;show()}});
+stage.addEventListener('click',e=>go(e.clientX<innerWidth/3?-1:1));
+document.getElementById('bn').onclick=()=>{document.body.classList.toggle('shownotes');fit()};
+document.getElementById('bf').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('resize',fit);show();
+}</script></body></html>
